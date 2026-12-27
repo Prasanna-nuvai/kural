@@ -3,6 +3,27 @@
 **Kural** means "voice" in Tamil. It is a complaint tracker for colleges: students
 report a problem on campus, staff work on it, and everyone can follow the progress.
 
+## Why Kural?
+
+Picture this example. The fan in a hostel room stops working in April. A student writes
+it in the complaint notebook at the warden's desk. A week later the fan is still broken.
+Did anyone read the note? Was an electrician called? The student can only ask again,
+and the warden has to search through old pages to answer.
+
+The hard part is often not the repair. It is that nobody can see what is happening.
+
+With Kural, the same complaint looks like this:
+
+| Step | What the student sees |
+|---|---|
+| The student reports the fan | **Open** |
+| Staff call the electrician | **In progress**: "Electrician is coming on Tuesday" |
+| The fan is replaced | **Resolved**: "New fan fitted" |
+| It breaks again | Staff reopen the same complaint, with its full history |
+
+That idea shapes the code: staff cannot change a status without writing a note, a
+complaint cannot jump from Open to Resolved, and students can see only their own complaints.
+
 ## Features
 
 - Students register, log in, raise complaints and see only their own.
