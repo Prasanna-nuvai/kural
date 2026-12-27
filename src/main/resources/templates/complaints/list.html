@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My complaints')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>My complaints</h1>
+  <p th:if="${#lists.isEmpty(complaints)}">You have no complaints yet.</p>
+  <a class="card row" th:each="c : ${complaints}" th:href="@{/complaints/{id}(id=${c.id})}">
+    <span>
+      <strong th:text="${c.title}">Title</strong>
+      <small th:text="${c.category.label} + ' · ' + ${#temporals.format(c.createdAt, 'dd MMM yyyy')}">Lab</small>
+    </span>
+    <span th:class="'badge ' + ${c.status.name()}" th:text="${c.status.label}">Open</span>
+  </a>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<main class="hero">
+  <h1 th:text="${status}">Error</h1>
+  <p th:text="${status == 404} ? 'We could not find this page.' : 'Something went wrong. Please try again.'"></p>
+  <a class="button" th:href="@{/}">Go home</a>
+</main>
+</body>
+</html>

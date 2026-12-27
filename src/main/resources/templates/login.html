@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Log in')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <form class="card narrow" th:action="@{/login}" method="post">
+    <h1>Log in</h1>
+    <p class="notice error" th:if="${param.error}">Wrong email or password</p>
+    <p class="notice" th:if="${param.registered}">Account created. You can log in now.</p>
+    <label for="username">Email</label>
+    <input id="username" name="username" type="email" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button">Log in</button>
+  </form>
+</main>
+</body>
+</html>

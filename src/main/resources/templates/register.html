@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <form class="card narrow" th:action="@{/register}" th:object="${form}" method="post">
+    <h1>Create a student account</h1>
+    <label for="fullName">Full name</label>
+    <input type="text" th:field="*{fullName}" maxlength="80" autocomplete="name" required>
+    <p class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+    <label for="email">Email</label>
+    <input type="email" th:field="*{email}" maxlength="120" autocomplete="email" required>
+    <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+    <label for="password">Password (8 to 64 characters)</label>
+    <input type="password" th:field="*{password}" minlength="8" maxlength="64" autocomplete="new-password" required>
+    <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+    <button class="button">Register</button>
+  </form>
+</main>
+</body>
+</html>

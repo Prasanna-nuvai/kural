@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · Kural'">Kural</title>
+  <link rel="stylesheet" th:href="@{/css/kural.css}">
+</head>
+<body>
+<header th:fragment="header" class="topbar">
+  <a class="brand" th:href="@{/}">Kural <span lang="ta">குரல்</span></a>
+  <nav>
+    <th:block th:if="${viewer?.signedIn}">
+      <a th:href="@{/complaints}" th:text="${viewer.staff} ? 'All complaints' : 'My complaints'">Complaints</a>
+      <a th:unless="${viewer.staff}" th:href="@{/complaints/new}">New complaint</a>
+      <form th:action="@{/logout}" method="post"><button class="link">Log out</button></form>
+    </th:block>
+    <th:block th:unless="${viewer?.signedIn}">
+      <a th:href="@{/login}">Log in</a>
+      <a th:href="@{/register}">Register</a>
+    </th:block>
+  </nav>
+</header>
+</body>
+</html>

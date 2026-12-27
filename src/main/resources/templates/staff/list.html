@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All complaints')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>All complaints</h1>
+  <nav class="filters">
+    <a th:href="@{/staff/complaints}" th:classappend="${selected == null} ? 'active'">All</a>
+    <a th:each="entry : ${counts}" th:href="@{/staff/complaints(status=${entry.key.name()})}"
+       th:classappend="${selected == entry.key} ? 'active'"
+       th:text="${entry.key.label} + ' (' + ${entry.value} + ')'">Open (0)</a>
+  </nav>
+  <p th:if="${page.empty}">Nothing to show here.</p>
+  <a class="card row" th:each="c : ${page.content}" th:href="@{/complaints/{id}(id=${c.id})}">
+    <span>
+      <strong th:text="${c.title}">Title</strong>
+      <small th:text="${c.category.label} + ' · ' + ${c.student.fullName}">Lab · Student</small>
+    </span>
+    <span th:class="'badge ' + ${c.status.name()}" th:text="${c.status.label}">Open</span>
+  </a>
+  <nav class="filters" th:if="${page.totalPages > 1}">
+    <a th:if="${page.hasPrevious()}"
+       th:href="@{/staff/complaints(status=${selected?.name()},page=${page.number - 1})}">Newer</a>
+    <span th:text="'Page ' + ${page.number + 1} + ' of ' + ${page.totalPages}">Page 1 of 1</span>
+    <a th:if="${page.hasNext()}"
+       th:href="@{/staff/complaints(status=${selected?.name()},page=${page.number + 1})}">Older</a>
+  </nav>
+</main>
+</body>
+</html>

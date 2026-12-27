@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Complaint')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <p class="notice" th:if="${message}" th:text="${message}"></p>
+  <p class="notice error" th:if="${error}" th:text="${error}"></p>
+  <article class="card">
+    <span th:class="'badge ' + ${complaint.status.name()}" th:text="${complaint.status.label}">Open</span>
+    <h1 th:text="${complaint.title}">Title</h1>
+    <small>
+      <span th:text="${complaint.category.label}">Lab</span> ·
+      <span th:text="${complaint.student.fullName}">Student</span> ·
+      <span th:text="${#temporals.format(complaint.createdAt, 'dd MMM yyyy, HH:mm')}">Date</span>
+    </small>
+    <p class="long-text" th:text="${complaint.description}">Description</p>
+  </article>
+
+  <section class="card">
+    <h2>History</h2>
+    <p th:if="${#lists.isEmpty(complaint.history)}">No updates yet.</p>
+    <div class="change" th:each="h : ${complaint.history}">
+      <span th:class="'badge ' + ${h.status.name()}" th:text="${h.status.label}">In progress</span>
+      <small th:text="${h.changedBy} + ' · ' + ${#temporals.format(h.changedAt, 'dd MMM yyyy, HH:mm')}">Staff</small>
+      <p class="long-text" th:text="${h.note}">Note</p>
+    </div>
+  </section>
+
+  <form class="card" method="post" th:action="@{/staff/complaints/{id}/status(id=${complaint.id})}"
+        th:if="${viewer.staff and !complaint.status.nextOptions.isEmpty()}">
+    <h2>Update status</h2>
+    <label for="status">New status</label>
+    <select id="status" name="status" required>
+      <option th:each="s : ${complaint.status.nextOptions}" th:value="${s.name()}" th:text="${s.label}">Status</option>
+    </select>
+    <label for="note">Note for the student</label>
+    <textarea id="note" name="note" rows="3" maxlength="500" required></textarea>
+    <button class="button">Save</button>
+  </form>
+</main>
+</body>
+</html>
