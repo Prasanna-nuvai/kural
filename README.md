@@ -55,23 +55,29 @@ The password is only used the first time, when the account is created.
 
 Run the tests with `./mvnw test`.
 
-## API
+## Project structure
 
-Both endpoints need a logged-in session.
+```
+kural/
+├── docs/                      Detailed documents
+├── src/main/java/.../kural/
+│   ├── account/               Accounts, registration and login lookup
+│   ├── complaint/             Complaints, status rules and their pages
+│   ├── api/                   JSON API
+│   ├── web/                   Data shared by all pages
+│   └── config/                Security rules and first staff account
+├── src/main/resources/
+│   ├── templates/             HTML pages (Thymeleaf)
+│   ├── static/css/            Styles
+│   └── application.properties Settings
+├── src/test/java/             Tests
+└── pom.xml                    Libraries and build settings
+```
 
-| Endpoint | Who | Result |
-|---|---|---|
-| `GET /api/complaints/mine` | Student | Their own complaints |
-| `GET /api/complaints/summary` | Staff | Number of complaints in each status |
+## Documents
 
-## Code layout
-
-| Package | Purpose |
-|---|---|
-| `account` | Accounts, registration and login lookup |
-| `complaint` | Complaints, status rules and web pages |
-| `api` | JSON API |
-| `config` | Security rules and the first staff account |
+- [Architecture](docs/ARCHITECTURE.md): how the parts work together, and why
+- [API](docs/API.md): the JSON endpoints, with examples
 
 ## Credits
 

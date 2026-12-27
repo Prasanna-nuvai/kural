@@ -1,4 +1,4 @@
-package io.github.prasannanuvai.kural.config;
+package io.github.prasannanuvai.kural.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 

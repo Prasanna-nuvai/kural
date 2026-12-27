@@ -1,4 +1,4 @@
-package io.github.prasannanuvai.kural.config;
+package io.github.prasannanuvai.kural.web;
 
 /** What the page templates need to know about the person looking at the page. */
 public class Viewer {
