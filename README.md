@@ -39,27 +39,27 @@ Open ──> In progress ──> Resolved
 
 ## Built with
 
-Java 17, Spring Boot 4.2 (Web MVC, Data JPA, Security, Validation), Thymeleaf, H2, Maven.
+Java 17, Spring Boot 4.2 (Web MVC, Data JPA, Security, Validation), Thymeleaf, Flyway,
+PostgreSQL, H2, Maven, Docker, Nginx.
 
 ## Run
 
-You need Java 17 or newer.
-
 ```bash
-KURAL_STAFF_PASSWORD='choose-a-password' ./mvnw spring-boot:run
+./scripts/setup.sh       # checks your tools and creates .env with random passwords
+./scripts/run.sh dev     # one copy, H2 database, needs Java 17 or newer
+./scripts/run.sh docker  # two copies, PostgreSQL and a load balancer, needs Docker
 ```
 
-Open <http://localhost:8080>. Students can register on the site. The staff login is
-`staff@kural.local` (change it with `KURAL_STAFF_EMAIL`) and the password you chose.
-The password is only used the first time, when the account is created.
-
-Run the tests with `./mvnw test`.
+Open <http://localhost:8080>. Students can register on the site. The staff email and
+password are in the `.env` file. See [Setup](docs/SETUP.md) for versions and help.
 
 ## Project structure
 
 ```
 kural/
 ├── docs/                      Detailed documents
+├── scripts/                   Setup and run scripts
+├── deploy/                    Load balancer settings
 ├── src/main/java/.../kural/
 │   ├── account/               Accounts, registration and login lookup
 │   ├── complaint/             Complaints, status rules and their pages
@@ -69,13 +69,19 @@ kural/
 ├── src/main/resources/
 │   ├── templates/             HTML pages (Thymeleaf)
 │   ├── static/css/            Styles
-│   └── application.properties Settings
+│   ├── db/migration/          PostgreSQL tables (Flyway)
+│   ├── application.properties Settings for development
+│   └── application-prod.properties  Settings for production
 ├── src/test/java/             Tests
+├── Dockerfile                 How to build the app image
+├── compose.yaml               App copies, database and load balancer
 └── pom.xml                    Libraries and build settings
 ```
 
 ## Documents
 
+- [Setup](docs/SETUP.md): versions, scripts, settings and common problems
+- [Deployment](docs/DEPLOYMENT.md): production mode and scaling
 - [Architecture](docs/ARCHITECTURE.md): how the parts work together, and why
 - [API](docs/API.md): the JSON endpoints, with examples
 

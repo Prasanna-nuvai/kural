@@ -6,8 +6,8 @@
 
 ```
 Browser ──> Security ──> Controller ──> Service ──> Repository ──> Database
-            who are      reads the      applies     reads and      H2 file in
-            you?         request        the rules   saves data     ./data
+            who are      reads the      applies     reads and      H2 or
+            you?         request        the rules   saves data     PostgreSQL
 ```
 
 Example: a staff member sets a complaint to "In progress".
@@ -29,6 +29,9 @@ Account 1 ───< Complaint 1 ───< StatusChange
 | `accounts` | Name, email, password hash and role |
 | `complaints` | Title, description, category, status and the student |
 | `status_changes` | Each status change, with the note, the person and the time |
+
+In production there are also two tables for login sessions, `spring_session` and
+`spring_session_attributes`, so that every copy of the app knows who is logged in.
 
 ## Status rules
 
@@ -61,7 +64,7 @@ The rules are in one place: `Status.canMoveTo`.
 
 ## Known limits
 
-- H2 and `ddl-auto=update` are good for learning and small demos. A real college should use
-  a database server such as PostgreSQL, with versioned database changes.
+- Development mode uses H2, which is only for learning and small demos. Production mode uses
+  PostgreSQL. See [Deployment](DEPLOYMENT.md).
 - There is no email notification, file upload or password reset.
 - Login attempts are not limited.

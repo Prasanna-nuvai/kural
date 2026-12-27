@@ -23,7 +23,11 @@ public class AccountService {
 
     public void createStaffIfMissing(String email, String password) {
         if (!accounts.existsByEmail(normalize(email))) {
-            create("College Staff", email, password, Role.STAFF);
+            try {
+                create("College Staff", email, password, Role.STAFF);
+            } catch (EmailTakenException e) {
+                // Another copy of the app started at the same time and created it first.
+            }
         }
     }
 

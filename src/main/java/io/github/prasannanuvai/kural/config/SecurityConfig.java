@@ -19,6 +19,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
                 .requestMatchers("/", "/login", "/register", "/css/**", "/error").permitAll()
+                .requestMatchers("/actuator/health/**").permitAll()
                 .requestMatchers("/staff/**", "/api/complaints/summary").hasRole("STAFF")
                 .requestMatchers("/complaints/new", "/api/complaints/mine").hasRole("STUDENT")
                 .requestMatchers(HttpMethod.POST, "/complaints").hasRole("STUDENT")
